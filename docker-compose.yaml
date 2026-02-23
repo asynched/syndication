@@ -1,0 +1,22 @@
+services:
+  server:
+    build: ./server
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: "postgres://docker:docker@postgres:5432/syndicate"
+      IMPORTER_URL: "http://nerdy:9999"
+
+  nerdy:
+    build: ./nerdy
+    ports:
+      - "999:9999"
+
+  postgres:
+    image: postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: docker
+      POSTGRES_PASSWORD: docker
+      POSTGRES_DB: syndicate

@@ -1,0 +1,7 @@
+**/node_modules
+**/bin
+
+.env
+
+# Finder (MacOS) folder config
+.DS_Store
